@@ -1,0 +1,81 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.0 Chrome/140.0.7339.249 Electron/38.7.2 Safari/537.36" version="29.3.0">
+  <diagram name="Inventory Planner" id="inventory-planner-arch">
+    <mxGraphModel dx="1215" dy="663" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#333333;" value="Inventory Planner — System Architecture" vertex="1">
+          <mxGeometry height="40" width="700" x="350" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="frontend" parent="1" style="swimlane;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;startSize=40;rounded=1;arcSize=4;" value="Frontend — Gradio  (Port 7860)" vertex="1">
+          <mxGeometry height="270" width="300" x="60" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="chat-ui" parent="frontend" style="rounded=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Chat Interface&lt;/b&gt;&lt;br/&gt;Conversation history&lt;br/&gt;Natural language input" vertex="1">
+          <mxGeometry height="80" width="260" x="20" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="sku-panel" parent="frontend" style="rounded=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;SKU Lookup Panel&lt;/b&gt;&lt;br/&gt;Display current inventory metrics" vertex="1">
+          <mxGeometry height="70" width="260" x="20" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="backend" parent="1" style="swimlane;fillColor=#f5f5f5;strokeColor=#555555;fontStyle=1;fontSize=12;startSize=40;rounded=1;arcSize=3;fontColor=#333333;" value="Backend — FastAPI  (Port 8000)" vertex="1">
+          <mxGeometry height="600" width="830" x="440" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="api-layer" parent="backend" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;API Layer&lt;/b&gt;&lt;br/&gt;POST /chat · GET /inventory/{sku_id}&lt;br/&gt;POST /inventory · GET /health&lt;br/&gt;&lt;i&gt;X-API-Key authentication&lt;/i&gt;" vertex="1">
+          <mxGeometry height="100" width="370" x="20" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="db-client" parent="backend" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;DB Client&lt;/b&gt;&lt;br/&gt;Inventory CRUD (upsert / read)&lt;br/&gt;Session logging · Sample data seed" vertex="1">
+          <mxGeometry height="100" width="370" x="440" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="agent" parent="backend" style="swimlane;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=12;startSize=40;rounded=1;arcSize=4;" value="LangChain Agent" vertex="1">
+          <mxGeometry height="350" width="790" x="20" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-core" parent="agent" style="rounded=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Tool-Calling Agent Executor&lt;/b&gt;&lt;br/&gt;create_tool_calling_agent · Max 6 iterations&lt;br/&gt;System prompt · Conversation history (HumanMessage / AIMessage)" vertex="1">
+          <mxGeometry height="90" width="500" x="145" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-lookup" parent="agent" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;lookup_inventory&lt;/b&gt;&lt;br/&gt;Input: sku_id&lt;br/&gt;Returns: SKU metrics from DB" vertex="1">
+          <mxGeometry height="90" width="310" x="20" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-reorder" parent="agent" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;calculate_reorder&lt;/b&gt;&lt;br/&gt;Reorder Point = (demand × lead_time) + safety_stock&lt;br/&gt;Returns: recommendation + days remaining" vertex="1">
+          <mxGeometry height="90" width="310" x="460" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" value="&lt;b&gt;SQLite Database&lt;/b&gt;&lt;br/&gt;inventory  ·  sessions" vertex="1">
+          <mxGeometry height="120" width="200" x="650" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="groq" parent="1" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;strokeWidth=2;" value="&lt;b&gt;Groq API&lt;/b&gt;&lt;br/&gt;Llama 3.3-70B Versatile&lt;br/&gt;&lt;i&gt;External Service&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="220" x="1370" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="e-user-fe" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="frontend" value="browser">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="140" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-fe-api" edge="1" parent="1" source="frontend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="api-layer" value="HTTP · X-API-Key">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-api-agent" edge="1" parent="1" source="api-layer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;" target="agent-core" value="invoke">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-api-dbc" edge="1" parent="1" source="api-layer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;" target="db-client" value="log session">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-agent-lookup" edge="1" parent="1" source="agent-core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;" target="tool-lookup" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-agent-reorder" edge="1" parent="1" source="agent-core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;" target="tool-reorder" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-agent-groq" edge="1" parent="1" source="agent-core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="groq" value="LLM inference">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-lookup-db" edge="1" parent="1" source="tool-lookup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="sqlite" value="SQL read">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dbc-db" edge="1" parent="1" source="db-client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="sqlite" value="CRUD + log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fNpYbAVZcCK_uWxFWUxk-3" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="User" vertex="1">
+          <mxGeometry height="60" width="30" x="195" y="57" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
