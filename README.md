@@ -1,4 +1,8 @@
-# Inventory Management Agent
+## Live Demo
+
+[Open the live app](https://inventory-frontend.happyforest-6f22e5e0.southindia.azurecontainerapps.io)
+
+# Inventory Management Agent 
 
 ## Overview
 
